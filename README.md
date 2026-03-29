@@ -303,7 +303,46 @@ npm test
 npm run serve:ssr:nyt2
 ```
 
-## 13. Estructura principal del proyecto
+## 13. Ejecutar con Docker y Nginx
+
+### Construir la imagen
+
+```bash
+docker build -t nyt2-nginx .
+```
+
+### Ejecutar el contenedor
+
+```bash
+docker run --rm -p 8080:80 nyt2-nginx
+```
+
+Luego abre:
+
+```text
+http://localhost:8080
+```
+
+### Levantar con Docker Compose
+
+```bash
+docker compose up --build
+```
+
+Para detenerlo:
+
+```bash
+docker compose down
+```
+
+Archivos usados para Docker:
+
+- `Dockerfile`
+- `nginx/default.conf`
+- `docker-compose.yml`
+- `.dockerignore`
+
+## 14. Estructura principal del proyecto
 
 ```text
 src/
@@ -317,9 +356,8 @@ src/
   environments/
 ```
 
-## 14. Notas
+## 15. Notas
 
 - El `service worker` se activa en build de produccion.
 - La app usa Angular standalone components.
 - El punto de entrada principal de la UI es `src/app/features/series-books/pages/series-books-page`.
-

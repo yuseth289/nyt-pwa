@@ -1,0 +1,10 @@
+services:
+  nyt2:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: nyt2-nginx:latest
+    container_name: nyt2-nginx
+    ports:
+      - "8080:80"
+    restart: unless-stopped
