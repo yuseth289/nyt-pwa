@@ -1,0 +1,104 @@
+<section class="page-grid">
+  <aside class="panel controls">
+    <div class="controls-copy">
+      <p class="eyebrow">Menu principal</p>
+      <h2>Consultar listas de libros</h2>
+      <p class="supporting">
+        Busca por <strong>autor</strong>, filtra por <strong>categoria</strong> y consulta los
+        <strong>best sellers</strong> actuales del NYT.
+      </p>
+    </div>
+
+    <div class="form-grid">
+      <label>
+        <span>Categoria</span>
+        <select [(ngModel)]="selectedList" [disabled]="loading()">
+          <option value="series-books">series-books</option>
+          @for (list of availableLists(); track list.listName) {
+            <option [value]="list.listName">{{ list.displayName }} ({{ list.listName }})</option>
+          }
+        </select>
+      </label>
+
+      <label>
+        <span>Autor</span>
+        <input
+          [(ngModel)]="authorQuery"
+          type="text"
+          placeholder="Ej: Stephen King"
+          [disabled]="loading()"
+        />
+      </label>
+
+      <label>
+        <span>Nombre del libro</span>
+        <input
+          [(ngModel)]="titleQuery"
+          type="text"
+          placeholder="Ej: It"
+          [disabled]="loading()"
+        />
+      </label>
+
+      <label>
+        <span>Fecha publicada</span>
+        <input [(ngModel)]="selectedDate" type="date" [disabled]="loading()" />
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="primary" (click)="loadCustomList()" [disabled]="loading()">
+        Buscar libros
+      </button>
+      <button type="button" class="secondary" (click)="loadCurrentBestSellers()" [disabled]="loading()">
+        Ver best sellers
+      </button>
+      <button type="button" class="ghost" (click)="loadCurrentSeriesBooks()" [disabled]="loading()">
+        Cargar Series Books actual
+      </button>
+    </div>
+
+    <div class="controls-note">
+      <p class="note-label">Consejo</p>
+      <p class="note-text">
+        Usa una categoria con fecha vacia para traer la version actual de la lista.
+      </p>
+    </div>
+  </aside>
+
+  <section class="panel results">
+    @if (listResponse(); as response) {
+      <header class="results-header">
+        <div>
+          <p class="eyebrow">Resultados</p>
+          <h2>{{ response.displayName }}</h2>
+          <p class="supporting">
+            Bestsellers: {{ response.bestsellersDate | date: 'longDate' }} | Publicado:
+            {{ response.publishedDate | date: 'longDate' }}
+          </p>
+        </div>
+        <div class="badge">{{ filteredBooks().length }} libros listados</div>
+      </header>
+    }
+
+    @if (loading()) {
+      <app-loading
+        title="Consultando la API del NYT"
+        message="Estamos trayendo la lista seleccionada y procesando la respuesta JSON."
+      />
+    } @else if (errorMessage()) {
+      <app-error-message [message]="errorMessage()" (retry)="loadCustomList()" />
+    } @else if (filteredBooks().length) {
+      <app-books-list [books]="filteredBooks()" />
+    } @else {
+      <app-empty-state
+        title="No hay libros disponibles"
+        [message]="
+          authorQuery || titleQuery
+            ? 'No hubo coincidencias para los filtros de autor o nombre dentro de la categoria seleccionada.'
+            : 'No llegaron resultados para la categoria consultada. Intenta con otra fecha o usa los best sellers actuales.'
+        "
+      />
+    }
+  </section>
+</section>

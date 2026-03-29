@@ -2,7 +2,8 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "npm"
+    "packageManager": "npm",
+    "analytics": "f7bdbcb2-12a5-4cfe-9e7c-efebc8a56889"
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -22,11 +23,17 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "**/*",
+                "input": "src/assets",
+                "output": "/assets"
               }
             ],
             "styles": [
               "src/styles.css"
             ],
+            "serviceWorker": "ngsw-config.json",
             "server": "src/main.server.ts",
             "outputMode": "server",
             "security": {

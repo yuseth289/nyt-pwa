@@ -1,0 +1,42 @@
+<article class="book-card">
+  <div class="cover-frame">
+    <img
+      [src]="book().bookImage || fallbackCover"
+      [alt]="'Portada de ' + book().title"
+      loading="lazy"
+      (error)="replaceCover($event)"
+    />
+    <span class="rank">#{{ book().rank }}</span>
+  </div>
+
+  <div class="content">
+    <p class="meta">Autor</p>
+    <h3>{{ book().title }}</h3>
+    <p class="author">{{ book().author }}</p>
+
+    <p class="description">
+      {{ book().description || 'La API no entrego descripcion para este libro.' }}
+    </p>
+
+    <dl class="stats">
+      <div>
+        <dt>Semanas</dt>
+        <dd>{{ book().weeksOnList }}</dd>
+      </div>
+      <div>
+        <dt>Semana pasada</dt>
+        <dd>{{ book().rankLastWeek > 0 ? '#' + book().rankLastWeek : 'Nuevo' }}</dd>
+      </div>
+      <div>
+        <dt>Editorial</dt>
+        <dd>{{ book().publisher }}</dd>
+      </div>
+    </dl>
+
+    @if (book().amazonUrl) {
+      <a class="action" [href]="book().amazonUrl!" target="_blank" rel="noopener noreferrer">
+        Ver compra
+      </a>
+    }
+  </div>
+</article>

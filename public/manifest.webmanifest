@@ -1,0 +1,29 @@
+{
+  "name": "NYT Books Explorer",
+  "short_name": "NYT Books",
+  "description": "Explorador de listas y libros del New York Times con soporte instalable.",
+  "theme_color": "#9d3d12",
+  "background_color": "#f4efe5",
+  "display": "standalone",
+  "scope": "/",
+  "start_url": "/",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

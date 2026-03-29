@@ -1,0 +1,5 @@
+<section class="books-grid">
+  @for (book of books(); track book.primaryIsbn13 || book.title) {
+    <app-book-card [book]="book" />
+  }
+</section>

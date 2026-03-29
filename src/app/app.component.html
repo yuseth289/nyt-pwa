@@ -1,0 +1,41 @@
+<div class="app-shell">
+  @if (!isOnline()) {
+    <div class="offline-alert" role="alert" aria-live="assertive">
+      No hay conexion. Conectate para seguir.
+    </div>
+  }
+
+  <header class="hero">
+    <div class="hero-top">
+      <div class="hero-copy">
+        <p class="eyebrow">Ejercicio NYT Books API</p>
+        <h1>NYT Books Explorer</h1>
+        <p class="subtitle">
+          Consulta la lista <strong>Series Books</strong>, procesa la respuesta JSON y presenta
+          resultados con estados de carga, error y sin datos.
+        </p>
+
+        <div class="hero-tags">
+          <span>Series Books</span>
+          <span>Modo oscuro</span>
+          <span>PWA lista</span>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <button type="button" class="theme-toggle" (click)="toggleTheme()">
+          {{ theme() === 'light' ? 'Modo oscuro' : 'Modo claro' }}
+        </button>
+
+        <div class="hero-note">
+          <p class="note-label">Explora</p>
+          <p class="note-value">Listas, autores y titulos del NYT Books API</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <router-outlet />
+  </main>
+</div>

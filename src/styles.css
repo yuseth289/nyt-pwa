@@ -1,1 +1,88 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  color-scheme: light;
+  --bg: #f2ece6;
+  --bg-soft: #fbf8f4;
+  --surface: rgba(255, 252, 248, 0.84);
+  --surface-strong: #fffdfa;
+  --text: #26211d;
+  --muted: #6d625a;
+  --line: rgba(96, 79, 69, 0.14);
+  --accent: #8f2e35;
+  --accent-strong: #6d1d24;
+  --stat-surface: #f0e8e4;
+  --stat-label: #7c6a63;
+  --stat-value: #26211d;
+  --shadow: 0 30px 70px rgba(72, 49, 40, 0.12);
+  --radius-lg: 30px;
+  --radius-md: 18px;
+}
+
+body[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #171110;
+  --bg-soft: #261b19;
+  --surface: rgba(27, 20, 19, 0.9);
+  --surface-strong: #342624;
+  --text: #fff3ef;
+  --muted: #c8b2aa;
+  --line: rgba(244, 218, 209, 0.12);
+  --accent: #dd6c73;
+  --accent-strong: #b9434b;
+  --stat-surface: #392927;
+  --stat-label: #efb7b3;
+  --stat-value: #fff6f3;
+  --shadow: 0 28px 68px rgba(0, 0, 0, 0.42);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(239, 139, 143, 0.16), transparent 22%),
+    radial-gradient(circle at 85% 14%, rgba(166, 61, 66, 0.1), transparent 18%),
+    linear-gradient(180deg, #fbf7f2 0%, #ece2dc 100%);
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+body[data-theme='dark'] {
+  background:
+    radial-gradient(circle at top left, rgba(239, 139, 143, 0.1), transparent 20%),
+    radial-gradient(circle at 85% 20%, rgba(216, 91, 97, 0.1), transparent 18%),
+    linear-gradient(180deg, #130f0f 0%, #1e1716 100%);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+input,
+select {
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
